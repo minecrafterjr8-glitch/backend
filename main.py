@@ -11,7 +11,7 @@ def hello_world():
 
 @app.route('/coin', methods=['GET'])
 def coin():
-    result = random.choice(['Орёл', 'Решка'])
+    result = random.choice(['арёл', 'Решка'])
     return result
 
 
