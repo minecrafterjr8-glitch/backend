@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Портал для путешественников: авторские туры, путеводители, бронирование отелей и советы туристам.">
+    <title>Вокруг Света — Твой гид в мире путешествий</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div>
+            <a href="/">
+                <strong>Вокруг Света</strong>
+            </a>
+            <p>Открывай новые горизонты каждый день</p>
+        </div>
+
+        <nav aria-label="Главное меню">
+            <ul>
+                <li><a href="#destinations">Направления</a></li>
+                <li><a href="#tours">Горящие туры</a></li>
+                <li><a href="#guides">Путеводители</a></li>
+                <li><a href="#blog">Блог путешественников</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+                <li><a href="#faq">Частые вопросы</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </nav>
+
+        <div>
+            <a href="tel:+78005553535">8 (800) 555-35-35</a>
+            <button type="button">Личный кабинет</button>
+        </div>
+    </header>
+
+    <!-- Основное содержимое страницы -->
+    <main>
+
+        <!-- Главный экран (Hero-секция) с формой поиска туров -->
+        <section id="hero">
+            <h1>Путешествия, которые меняют жизнь</h1>
+            <p>Более 500 проверенных маршрутов по всему миру: от диких троп Камчатки до уютных улочек Лиссабона.</p>
+
+            <form action="/search" method="GET">
+                <fieldset>
+                    <legend>Быстрый поиск тура</legend>
+
+                    <div>
+                        <label for="departure-city">Город вылета:</label>
+                        <input type="text" id="departure-city" name="from" value="Москва" required>
+                    </div>
+
+                    <div>
+                        <label for="destination-country">Куда едем:</label>
+                        <input type="text" id="destination-country" name="to" list="countries-list"
+                            placeholder="Страна, город или отель" required>
+                        <datalist id="countries-list">
+                            <option value="Россия (Алтай)">
+                            <option value="Россия (Камчатка)">
+                            <option value="Турция">
+                            <option value="Таиланд">
+                            <option value="Италия">
+                            <option value="Япония">
+                            <option value="Исландия">
+                            <option value="Перу">
+                        </datalist>
+                    </div>
+
+                    <div>
+                        <label for="date-start">Дата начала:</label>
+                        <input type="date" id="date-start" name="date_start" required>
+                    </div>
+
+                    <div>
+                        <label for="nights">Количество ночей:</label>
+                        <select id="nights" name="nights">
+                            <option value="3">3–5 ночей</option>
+                            <option value="7" selected>6–8 ночей</option>
+                            <option value="10">9–12 ночей</option>
+                            <option value="14">14 и более ночей</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="tourists">Туристы:</label>
+                        <input type="number" id="tourists" name="tourists" min="1" max="10" value="2">
+                    </div>
+
+                    <div>
+                        <label>
+                            <input type="checkbox" name="flight_included" checked>
+                            С перелетом
+                        </label>
+                    </div>
+
+                    <button type="submit">Найти туры</button>
+                </fieldset>
+            </form>
+        </section>
+
+        <!-- Секция популярных направлений -->
+        <section id="destinations">
+            <h2>Популярные направления сезона</h2>
+            <p>Выбирайте проверенные локации для отдыха на любой вкус.</p>
+
+            <div>
+                <article>
+                    <figure>
+                        <img src="images/altai.jpg" alt="Горное озеро на Алтае на фоне заснеженных вершин" width="400"
+                            height="250">
+                        <figcaption>Республика Алтай, Россия</figcaption>
+                    </figure>
+                    <h3>Треккинг к подножию Белухи</h3>
+                    <p>Конные прогулки, сплавы по Катуни и ночевки в палатках под звездным небом.</p>
+                    <ul>
+                        <li>Сложность: средняя</li>
+                        <li>Сезон: май — сентябрь</li>
+                        <li>Цена: от 45 000 ₽</li>
+                    </ul>
+                    <a href="/destinations/altai">Подробнее о направлении</a>
+                </article>
+
+                <article>
+                    <figure>
+                        <img src="images/japan.jpg" alt="Храм в Киото в окружении цветущей сакуры" width="400"
+                            height="250">
+                        <figcaption>Киото и Токио, Япония</figcaption>
+                    </figure>
+                    <h3>Традиции и футуризм Японии</h3>
+                    <p>Скоростные поезда Синкансэн, древние святилища, чайные церемонии и неоновый Токио.</p>
+                    <ul>
+                        <li>Сложность: легкая</li>
+                        <li>Сезон: круглый год</li>
+                        <li>Цена: от 180 000 ₽</li>
+                    </ul>
+                    <a href="/destinations/japan">Подробнее о направлении</a>
+                </article>
+
+                <article>
+                    <figure>
+                        <img src="images/iceland.jpg" alt="Водопад Скоугафосс в Исландии" width="400" height="250">
+                        <figcaption>Южное побережье, Исландия</figcaption>
+                    </figure>
+                    <h3>Остров льда и пламени</h3>
+                    <p>Гейзеры, черные пляжи Вика, ледниковые лагуны и охота за северным сиянием.</p>
+                    <ul>
+                        <li>Сложность: средняя</li>
+                        <li>Сезон: сентябрь — март</li>
+                        <li>Цена: от 210 000 ₽</li>
+                    </ul>
+                    <a href="/destinations/iceland">Подробнее о направлении</a>
+                </article>
+
+                <article>
+                    <figure>
+                        <img src="images/tuscany.jpg" alt="Холмы Тосканы с кипарисами на рассвете" width="400"
+                            height="250">
+                        <figcaption>Тоскана, Италия</figcaption>
+                    </figure>
+                    <h3>Гастрономический тур по Тоскане</h3>
+                    <p>Дегустация вин Кьянти, мастер-классы по приготовлению пасты и прогулки по Флоренции.</p>
+                    <ul>
+                        <li>Сложность: легкая</li>
+                        <li>Сезон: апрель — октябрь</li>
+                        <li>Цена: от 135 000 ₽</li>
+                    </ul>
+                    <a href="/destinations/tuscany">Подробнее о направлении</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Сравнительная таблица туров -->
+        <section id="tours">
+            <h2>Расписание ближайших групповых туров</h2>
+            <p>Актуальные даты заездов и наличие мест в группах.</p>
+
+            <table border="1">
+                <caption>Ближайшие авторские маршруты на 2026–2027 год</caption>
+                <thead>
+                    <tr>
+                        <th>Название тура</th>
+                        <th>Страна / Регион</th>
+                        <th>Даты проведения</th>
+                        <th>Длительность</th>
+                        <th>Свободных мест</th>
+                        <th>Стоимость</th>
+                        <th>Действие</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Зимний Байкал: лед и драйв</strong></td>
+                        <td>Россия (Иркутск)</td>
+                        <td>15.02 — 21.02</td>
+                        <td>7 дней</td>
+                        <td>4 из 12</td>
+                        <td>68 000 ₽</td>
+                        <td><button type="button">Забронировать</button></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Сокровища Каппадокии</strong></td>
+                        <td>Турция</td>
+                        <td>10.04 — 16.04</td>
+                        <td>6 дней</td>
+                        <td>2 из 10</td>
+                        <td>89 000 ₽</td>
+                        <td><button type="button">Забронировать</button></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Тропа Инков и Мачу-Пикчу</strong></td>
+                        <td>Перу</td>
+                        <td>03.05 — 15.05</td>
+                        <td>12 дней</td>
+                        <td>6 из 8</td>
+                        <td>245 000 ₽</td>
+                        <td><button type="button">Забронировать</button></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Фьорды Норвегии</strong></td>
+                        <td>Норвегия</td>
+                        <td>12.06 — 20.06</td>
+                        <td>8 дней</td>
+                        <td>Мест нет</td>
+                        <td>195 000 ₽</td>
+                        <td><button type="button" disabled>Лист ожидания</button></td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="7">* В стоимость включены проживание, трансферы по маршруту и услуги гида.
+                            Авиабилеты оплачиваются отдельно.</td>
+                    <tr>
+                        <td><strong>Тропа Инков и Мачу-Пикчу</strong></td>
+                        <td>Перу</td>
+                        <td>03.05 — 15.05</td>
+                        <td>12 дней</td>
+                        <td>6 из 8</td>
+                        <td>245 000 ₽</td>
+                        <td><button type="button">Забронировать</button></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Фьорды Норвегии</strong></td>
+                        <td>Норвегия</td>
+                        <td>12.06 — 20.06</td>
+                        <td>8 дней</td>
+                        <td>Мест нет</td>
+                        <td>195 000 ₽</td>
+                        <td><button type="button" disabled>Лист ожидания</button></td>
+                    </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="7">* В стоимость включены проживание, трансферы по маршруту и услуги гида.
+                                Авиабилеты оплачиваются отдельно.</td>
+                        </tr>
+                    </tfoot>
+            </table>
+        </section>
+
+        <!-- Секция статей и лайфхаков (Блог) -->
+        <section id="blog">
+            <h2>Журнал и полезные статьи</h2>
+
+            <article>
+                <header>
+                    <h3>Как собрать идеальный рюкзак в ручную кладь: чек-лист</h3>
+                    <p>Опубликовано: <time datetime="2026-11-10">10 ноября 2026</time> | Автор: Анна Смирнова</p>
+                </header>
+                <p>Путешествия без багажа экономят время в аэропорту и деньги на билетах лоукостеров. Рассказываем, как
+                    уместить все необходимое в 40 литров.</p>
+                <h4>Базовый список вещей:</h4>
+                <ol>
+                    <li>Документы, банковские карты и наличные в поясной сумке.</li>
+                    <li>Техника: смартфон, пауэрбанк (до 20 000 мАч), универсальный переходник.</li>
+                    <li>Одежда по принципу многослойности (термобелье, флис, мембранная куртка).</li>
+                    <li>Аптечка первой необходимости без запрещенных к провозу жидкостей.</li>
+                </ol>
+                <footer>
+                    <a href="/blog/hand-luggage-guide">Читать статью полностью</a>
+                </footer>
+            </article>
+
+            <article>
+                <header>
+                    <h3>10 приложений, которые спасут вас в незнакомой стране</h3>
+                    <p>Опубликовано: <time datetime="2026-11-18">18 ноября 2026</time> | Автор: Максим Волков</p>
+                </header>
+                <p>Офлайн-карты, переводчики по фото, конвертеры валют и сервисы для поиска бесплатного Wi-Fi по всему
+                    миру.</p>
+                <blockquote>
+                    «Лучшее путешествие — то, к которому вы подготовились заранее, но оставили место для спонтанности».
+                </blockquote>
+                <footer>
+                    <a href="/blog/best-travel-apps">Читать статью полностью</a>
+                </footer>
+            </article>
+        </section>
+
+        <!-- Боковая панель с дополнительными материалами и подпиской -->
+        <aside id="guides">
+            <h2>Полезные инструменты туриста</h2>
+
+            <div>
+                <h3>Бесплатный гайд: «Как покупать дешевые авиабилеты»</h3>
+                <p>Скачайте PDF-инструкцию с секретами поиска выгодных перелетов и календарем низких цен.</p>
+                <form action="/subscribe" method="POST">
+                    <label for="guide-email">Ваш Email:</label>
+                    <input type="email" id="guide-email" name="email" placeholder="example@mail.ru" required>
+                    <button type="submit">Получить PDF</button>
+                </form>
+            </div>
+
+            <div>
+                <h3>Популярные теги</h3>
+                <ul>
+                    <li><a href="/tag/budget">#бюджетные_поездки</a></li>
+                    <li><a href="/tag/mountains">#горы</a></li>
+                    <li><a href="/tag/visas">#визы_и_документы</a></li>
+                    <li><a href="/tag/gastronomy">#еда</a></li>
+                    <li><a href="/tag/solo">#соло_путешествия</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Секция отзывов -->
+        <section id="reviews">
+            <h2>Впечатления наших туристов</h2>
+
+            <article>
+                <h3>Елена и Дмитрий (Тур на Камчатку)</h3>
+                <p>Оценка: ★★★★★ (5 из 5)</p>
+                <p>Это было лучшее приключение в нашей жизни! Видели медведей в дикой природе, поднимались на вулкан
+                    Горелый и купались в горячих источниках. Организация на высшем уровне.</p>
+                <time datetime="2026-09-05">Сентябрь 2026</time>
+            </article>
+
+            <article>
+                <h3>Игорь К. (Авторский тур по Марокко)</h3>
+                <p>Оценка: ★★★★★ (5 из 5)</p>
+                <p>Марракеш, синий город Шефшауэн и ночь в пустыне Сахара. Огромное спасибо гиду Юсуфу за погружение в
+                    местную культуру и невероятную кухню.</p>
+                <time datetime="2026-10-22">Октябрь 2026</time>
+            </article>
+        </section>
+
+        <!-- Секция FAQ (Аккордеон на чистом HTML) -->
+        <section id="faq">
+            <h2>Часто задаваемые вопросы</h2>
+
+            <details>
+                <summary>Нужна ли медицинская страховка для поездки?</summary>
+                <p>Да, для всех зарубежных туров оформление базовой медицинской страховки является обязательным
+                    условием. Для активных туров в горы мы оформляем расширенный полис с покрытием эвакуации.</p>
+            </details>
+
+            <details>
+                <summary>Можно ли поехать в групповой тур одному?</summary>
+                <p>Конечно! Около 60% наших туристов путешествуют в одиночку. Мы подберем для вас соседа вашего пола для
+                    двухместного размещения, чтобы вам не пришлось доплачивать за одноместный номер.</p>
+            </details>
+
+            <details>
+                <summary>Как происходит оплата и бронирование?</summary>
+                <p>Для бронирования места достаточно внести предоплату в размере 20% от стоимости тура. Оставшаяся сумма
+                    оплачивается за 14 дней до начала путешествия.</p>
+            </details>
+
+            <details>
+                <summary>Помогаете ли вы с оформлением виз?</summary>
+                <p>Да, наш визовый отдел предоставляет полную консультационную поддержку, помогает с заполнением анкет и
+                    записью в визовые центры.</p>
+            </details>
+        </section>
+
+        <!-- Форма обратной связи / Заявка на индивидуальный тур -->
+        <section id="custom-tour">
+            <h2>Не нашли подходящий маршрут?</h2>
+            <p>Оставьте заявку, и мы разработаем индивидуальный тур специально под ваши интересы и бюджет.</p>
+
+            <form action="/custom-request" method="POST">
+                <div>
+                    <label for="user-name">Ваше имя:</label>
+                    <input type="text" id="user-name" name="name" required>
+                </div>
+
+                <div>
+                    <label for="user-phone">Телефон или мессенджер:</label>
+                    <input type="tel" id="user-phone" name="phone" placeholder="+7 (999) 000-00-00" required>
+                </div>
+
+                <div>
+                    <label>Предпочитаемый тип отдыха:</label>
+                    <label><input type="radio" name="vacation_type" value="active" checked> Активный и треккинг</label>
+                    <label><input type="radio" name="vacation_type" value="beach"> Пляжный релакс</label>
+                    <label><input type="radio" name="vacation_type" value="excursion"> Экскурсии и культура</label>
+                </div>
+
+                <div>
+                    <label for="wishes">Ваши пожелания к поездке:</label>
+                    <textarea id="wishes" name="wishes" rows="4" cols="50"
+                        placeholder="Опишите страны, примерный бюджет и состав компании..."></textarea>
+                </div>
+
+                <div>
+                    <label>
+                        <input type="checkbox" name="privacy_policy" required>
+                        Я согласен с политикой обработки персональных данных
+                    </label>
+                </div>
+
+                <button type="submit">Отправить заявку</button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer id="contacts">
+        <div>
+            <h3>Вокруг Света</h3>
+            <p>Туроператор авторских и экскурсионных путешествий. Реестровый номер РТО 000000.</p>
+        </div>
+
+        <div>
+            <h4>Разделы</h4>
+            <ul>
+                <li><a href="#destinations">Все направления</a></li>
+                <li><a href="#tours">Календарь туров</a></li>
+                <li><a href="/about">О нашей команде</a></li>
+                <li><a href="/corp">Корпоративным клиентам</a></li>
+                <li><a href="/certificates">Подарочные сертификаты</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4>Контакты</h4>
+            <address>
+                г. Москва, ул. Тверская, д. 12, офис 405<br>
+                Телефон: <a href="tel:+78005553535">8 (800) 555-35-35</a><br>
+                Email: <a href="mailto:hello@vokrugsveta-travel.ru">hello@vokrugsveta-travel.ru</a><br>
+                Режим работы: Пн–Пт с 10:00 до 20:00
+            </address>
+        </div>
+
+        <div>
+            <h4>Мы в соцсетях</h4>
+            <ul>
+                <li><a href="https://t.me" target="_blank" rel="noopener noreferrer">Telegram-канал</a></li>
+                <li><a href="https://vk.com" target="_blank" rel="noopener noreferrer">ВКонтакте</a></li>
+                <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <p>&copy; 2026 «Вокруг Света». Все права защищены.</p>
+            <!-- Боковая панель с дополнительными материалами и подпиской -->
+            <aside id="guides">
+                <h2>Полезные инструменты туриста</h2>
+
+                <div>
+                    <h3>Бесплатный гайд: «Как покупать дешевые авиабилеты»</h3>
+                    <p>Скачайте PDF-инструкцию с секретами поиска выгодных перелетов и календарем низких цен.</p>
+                    <form action="/subscribe" method="POST">
+                        <label for="guide-email">Ваш Email:</label>
+                        <input type="email" id="guide-email" name="email" placeholder="example@mail.ru" required>
+                        <button type="submit">Получить PDF</button>
+                    </form>
+                </div>
+
+                <div>
+                    <h3>Популярные теги</h3>
+                    <ul>
+                        <li><a href="/tag/budget">#бюджетные_поездки</a></li>
+                        <li><a href="/tag/mountains">#горы</a></li>
+                        <li><a href="/tag/visas">#визы_и_документы</a></li>
+                        <li><a href="/tag/gastronomy">#еда</a></li>
+                        <li><a href="/tag/solo">#соло_путешествия</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Секция отзывов -->
+            <section id="reviews">
+                <h2>Впечатления наших туристов</h2>
+
+                <article>
+                    <h3>Елена и Дмитрий (Тур на Камчатку)</h3>
+                    <p>Оценка: ★★★★★ (5 из 5)</p>
+                    <p>Это было лучшее приключение в нашей жизни! Видели медведей в дикой природе, поднимались на вулкан
+                        Горелый и купались в горячих источниках. Организация на высшем уровне.</p>
+                    <time datetime="2026-09-05">Сентябрь 2026</time>
+                </article>
+
+                <article>
+                    <h3>Игорь К. (Авторский тур по Марокко)</h3>
+                    <p>Оценка: ★★★★★ (5 из 5)</p>
+                    <p>Марракеш, синий город Шефшауэн и ночь в пустыне Сахара. Огромное спасибо гиду Юсуфу за погружение
+                        в местную культуру и невероятную кухню.</p>
+                    <time datetime="2026-10-22">Октябрь 2026</time>
+                </article>
+            </section>
+
+            <!-- Секция FAQ (Аккордеон на чистом HTML) -->
+            <section id="faq">
+                <h2>Часто задаваемые вопросы</h2>
+
+                <details>
+                    <summary>Нужна ли медицинская страховка для поездки?</summary>
+                    <p>Да, для всех зарубежных туров оформление базовой медицинской страховки является обязательным
+                        условием. Для активных туров в горы мы оформляем расширенный полис с покрытием эвакуации.</p>
+                </details>
+
+                <details>
+                    <summary>Можно ли поехать в групповой тур одному?</summary>
+                    <p>Конечно! Около 60% наших туристов путешествуют в одиночку. Мы подберем для вас соседа вашего пола
+                        для двухместного размещения, чтобы вам не пришлось доплачивать за одноместный номер.</p>
+                </details>
+
+                <details>
+                    <summary>Как происходит оплата и бронирование?</summary>
+                    <p>Для бронирования места достаточно внести предоплату в размере 20% от стоимости тура. Оставшаяся
+                        сумма оплачивается за 14 дней до начала путешествия.</p>
+                </details>
+
+                <details>
+                    <summary>Помогаете ли вы с оформлением виз?</summary>
+                    <p>Да, наш визовый отдел предоставляет полную консультационную поддержку, помогает с заполнением
+                        анкет и записью в визовые центры.</p>
+                </details>
+            </section>
+
+            <!-- Форма обратной связи / Заявка на индивидуальный тур -->
+            <section id="custom-tour">
+                <h2>Не нашли подходящий маршрут?</h2>
+                <p>Оставьте заявку, и мы разработаем индивидуальный тур специально под ваши интересы и бюджет.</p>
+
+                <form action="/custom-request" method="POST">
+                    <div>
+                        <label for="user-name">Ваше имя:</label>
+                        <input type="text" id="user-name" name="name" required>
+                    </div>
+
+                    <div>
+                        <label for="user-phone">Телефон или мессенджер:</label>
+                        <input type="tel" id="user-phone" name="phone" placeholder="+7 (999) 000-00-00" required>
+                    </div>
+
+                    <div>
+                        <label>Предпочитаемый тип отдыха:</label>
+                        <label><input type="radio" name="vacation_type" value="active" checked> Активный и
+                            треккинг</label>
+                        <label><input type="radio" name="vacation_type" value="beach"> Пляжный релакс</label>
+                        <label><input type="radio" name="vacation_type" value="excursion"> Экскурсии и культура</label>
+                    </div>
+
+                    <div>
+                        <label for="wishes">Ваши пожелания к поездке:</label>
+                        <textarea id="wishes" name="wishes" rows="4" cols="50"
+                            placeholder="Опишите страны, примерный бюджет и состав компании..."></textarea>
+                    </div>
+
+                    <div>
+                        <label>
+                            <input type="checkbox" name="privacy_policy" required>
+                            Я согласен с политикой обработки персональных данных
+                        </label>
+                    </div>
+
+                    <button type="submit">Отправить заявку</button>
+                </form>
+            </section>
+
+            </main>
+
+            <!-- Подвал сайта -->
+            <footer id="contacts">
+                <div>
+                    <h3>Вокруг Света</h3>
+                    <p>Туроператор авторских и экскурсионных путешествий. Реестровый номер РТО 000000.</p>
+                </div>
+
+                <div>
+                    <h4>Разделы</h4>
+                    <ul>
+                        <li><a href="#destinations">Все направления</a></li>
+                        <li><a href="#tours">Календарь туров</a></li>
+                        <li><a href="/about">О нашей команде</a></li>
+                        <li><a href="/corp">Корпоративным клиентам</a></li>
+                        <li><a href="/certificates">Подарочные сертификаты</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Контакты</h4>
+                    <address>
+                        г. Москва, ул. Тверская, д. 12, офис 405<br>
+                        Телефон: <a href="tel:+78005553535">8 (800) 555-35-35</a><br>
+                        Email: <a href="mailto:hello@vokrugsveta-travel.ru">hello@vokrugsveta-travel.ru</a><br>
+                        Режим работы: Пн–Пт с 10:00 до 20:00
+                    </address>
+                </div>
+
+                <div>
+                    <h4>Мы в соцсетях</h4>
+                    <ul>
+                        <li><a href="https://t.me" target="_blank" rel="noopener noreferrer">Telegram-канал</a></li>
+                        <li><a href="https://vk.com" target="_blank" rel="noopener noreferrer">ВКонтакте</a></li>
+                        <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <p>&copy; 2026 «Вокруг Света». Все права защищены.</p>
+                    <a href="/privacy">Политика конфиденциальности</a> |
+                    <a href="/offer">Договор оферты</a>
+                </div>
+            </footer>
+
+</body>
+
+</html>
